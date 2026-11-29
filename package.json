@@ -52,7 +52,8 @@
         "sanitize-html": "^2.17",
         "tailwind-datepicker-react": "^1.4",
         "tailwindcss": "^4.1.18",
-        "use-debounce": "^10.1.1"
+        "use-debounce": "^10.1.1",
+        "zod": "^4.6.7"
     },
     "devDependencies": {
         "@tailwindcss/forms": "^0.5.11",

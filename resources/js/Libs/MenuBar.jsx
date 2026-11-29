@@ -89,8 +89,6 @@ export const MenuBar = ({ editor, imgCallback }) => {
         >
           H3
         </div>
-      </div>
-      <div className="tiptap-menu">
         <div
           onClick={() => editor.chain().focus().toggleBulletList().run()}
           className={editorState.isBulletList ? 'is-active' : ''}
@@ -136,8 +134,6 @@ export const MenuBar = ({ editor, imgCallback }) => {
         }).then((value) => value[0].getFile().then((f) => imgCallback(editor,[f],editor.state.selection.anchor)))}>
           <FontAwesomeIcon icon={faImage} />
         </div>
-      </div>
-      <div className="tiptap-menu">
         <div onClick={() => editor.chain().focus().undo().run()} disabled={!editorState.canUndo}>
           <FontAwesomeIcon icon={faRotateLeft} />
         </div>

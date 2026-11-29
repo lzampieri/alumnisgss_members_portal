@@ -6,7 +6,7 @@ export default function SmartSelect({ value, setValue, list, getLabel, getValue 
     return <Select
             classNames={{ control: () => 'selectDropdown' }}
             className="w-full my-1"
-            value={options.find(i => i.value == value)}
+            value={options.find(i => i.value == value) || {value:'',label:''}}
             onChange={(sel) => setValue(sel.value)}
             options={options}
         />

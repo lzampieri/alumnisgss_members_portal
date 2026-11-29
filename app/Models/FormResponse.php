@@ -21,6 +21,11 @@ class FormResponse extends Model
         return $this->belongsTo(Person::class);
     }
 
+    public function files()
+    {
+        return $this->morphMany(File::class, 'parent');
+    }
+
     public function toHtml()
     {
         $this->load('resource');
@@ -32,12 +37,25 @@ class FormResponse extends Model
 
         $data = json_decode($this->data, true);
 
+        $file_handles = $this->files->pluck('handle')->toArray();
+
         foreach (json_decode($this->resource['content'], true) as $field) {
             if (array_key_exists("title", $field)) {
                 $message .= "<b>" . $field['title'] . "</b>\n";
-                if(array_key_exists($field["id"],$data) )
-                    $message .= $data[$field["id"]] . "\n\n";
-                else
+                if(array_key_exists($field["id"],$data) ) {
+                    if( is_array( $data[$field["id"]] )) {
+                        $toSet = $data[$field["id"]];
+                        foreach( $toSet as &$item ) {
+                            if( in_array( str($item), $file_handles ) ) {
+                                $item = "<a href=\"" . route('resources.file',['handle' => $item]) . "\" target=\"blank\">" . $item . "</a>";
+                            }
+                        }
+                        $message .= implode(", ", $toSet);
+                    } else {
+                        $message .= $data[$field["id"]];
+                    }
+                    $message .= "\n\n";
+                } else
                     $message .= "-\n\n";
             }
         }        

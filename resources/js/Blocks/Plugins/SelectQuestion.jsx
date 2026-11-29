@@ -2,6 +2,7 @@
 import { faFont } from "@fortawesome/free-solid-svg-icons";
 import TokenizableInput from "../../Libs/react-tokenizable-inputs/TokenizableInput";
 import SmartSelect from "../../Libs/SmartSelect";
+import ValidationError from "./ValidationError";
 
 export default class SelectQuestion {
     static title = "Scelta a tendina"
@@ -18,7 +19,6 @@ export default class SelectQuestion {
 
     static mainElementEditable = ({ item, setItemValue }) => {
 
-
         return <div
             className="w-full"
             onPointerDown={(e) => e.stopPropagation()}>
@@ -30,6 +30,12 @@ export default class SelectQuestion {
                 updateTokensList={(newList) => setItemValue('options', newList)} />
         </div>
     }
+
+    static validate = (item, formValue) => {
+        if (!item.options.includes(formValue))
+            throw new ValidationError(`Seleziona un'opzione`)
+    }
+
 
     static mainElementReadOnly = ({ item, formValue, setFormValue }) => {
         return <div

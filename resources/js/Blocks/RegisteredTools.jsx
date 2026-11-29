@@ -13,6 +13,7 @@ import GoogleDriveFolder from './Plugins/GoogleDriveFolder';
 import OpenQuestion from './Plugins/OpenQuestion';
 import SelectQuestion from './Plugins/SelectQuestion';
 import LargeSelectQuestion from './Plugins/LargeSelectQuestion';
+import FileUpload from './Plugins/FileUpload';
 
 export default {
     text: Text,
@@ -29,5 +30,6 @@ export default {
     googleDriveFolder: GoogleDriveFolder,
     openQuestion: OpenQuestion,
     selectQuestion: SelectQuestion,
-    largeSelectQuestion: LargeSelectQuestion
+    largeSelectQuestion: LargeSelectQuestion,
+    fileUpload: FileUpload
 }

@@ -33,4 +33,5 @@ Route::prefix('/resources')->group( function () {
     Route::post('/saveForm/{resource}', [ FormResponseController::class, 'save_form' ] )->name('resources.saveForm');
     Route::get('/responses/{resource?}', [ FormResponseController::class, 'show_responses'] )->where('resource', '[0-9]+')->name('resources.responses');
     Route::get('/responses/{resource?}/xslx', [ FormResponseController::class, 'show_responses_xlsx'] )->where('resource', '[0-9]+')->name('resources.responses.xlsx');
+    Route::get('/responses/{resource?}/files', [ FormResponseController::class, 'download_all_files'] )->where('resource', '[0-9]+')->name('resources.responses.files');
 });

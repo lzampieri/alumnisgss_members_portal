@@ -37,6 +37,21 @@ export default class BlockParser {
 
     }
 
+    static isFiles(item) {
+        if (RegisteredTools[item.type] !== undefined)
+            if (RegisteredTools[item.type].isFiles !== undefined)
+                return RegisteredTools[item.type].isFiles
+
+        return false
+    }
+
+    static validate(item, formValue) {
+        if (RegisteredTools[item.type] !== undefined)
+            if (RegisteredTools[item.type].validate !== undefined)
+                RegisteredTools[item.type].validate(item, formValue)
+
+    }
+
     static postProcess(item) {
 
         if (RegisteredTools[item.type] !== undefined)

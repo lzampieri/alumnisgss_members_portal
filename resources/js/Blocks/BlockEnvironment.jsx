@@ -32,7 +32,7 @@ export default function BlockEnvironment({ children, index, addBlockAt, updateOr
         }
     }, [isTrash]);
 
-    return <div className="w-full flex flex-row gap-2 group">
+    return <div className="w-full flex flex-row gap-2 group border-b-2 border-primary-main border-dashed">
         <div className="self-start w-6">
             <div className="button !p-0 aspect-square flex justify-center items-center invisible group-hover:visible" onClick={() => updateOrder(index, index - 1)}>
                 <FontAwesomeIcon icon={faChevronUp} className="!pr-0" />

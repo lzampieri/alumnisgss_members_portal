@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Models\Document;
 use App\Models\File;
+use App\Models\FormResponse;
 use App\Models\Newsletter;
 use App\Models\Resource;
 use App\Models\Person;
@@ -72,6 +73,11 @@ class FilePolicy
         // Reimbursement
         if ($parent_type == Reimbursement::class) {
             return $user && (new ReimbursementPolicy())->view($user, $file->parent);
+        }
+
+        // Form response
+        if ($parent_type == FormResponse::class) {
+            return $user && (new ResourcePolicy())->viewResponses($user, $file->parent->resource);
         }
 
         return false;
