@@ -50,7 +50,7 @@ function CoorteItem({ coorte, data, tagsDict, visibles }) {
     return <animated.div className="grow-0 shrink-0 flex flex-col" style={spring}>
         <div className="w-full px-1">
             <div className="bg-primary-main text-primary-contrast font-bold text-center rounded-t-md h-[2rem] flex flex-col justify-center">
-                <span>{coorte > 0 ? romanize(coorte) + " coorte" : "Onorari"}</span>
+                <span>{coorte > 0 ? romanize(coorte) + " coorte (" + (2003+parseInt(coorte)) + "-" + (3+6+parseInt(coorte)) + ")" : "Onorari"}</span>
             </div>
             {data.map((alumnus, i) => useMemo(() => <AlumnusItem key={i} data={alumnus} tagsDict={tagsDict} visible={visibles[i]} />, [alumnus, visibles[i]]))}
         </div>

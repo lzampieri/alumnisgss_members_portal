@@ -136,7 +136,7 @@ class RolesController extends Controller
                 $role->identities = Person::role($role)->get();
 
             if ($role->canEdit)
-                $people = Person::all()->filter->canView;
+                $people = Person::all()->filter->canView->values();
 
             if ($role->is_automatic)
                 $role['type'] = PermissionsController::getAutomaticType($role);

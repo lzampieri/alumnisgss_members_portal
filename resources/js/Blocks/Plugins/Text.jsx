@@ -21,10 +21,10 @@ export default class Text {
             className="w-full"
             onPointerDown={(e) => e.stopPropagation()}>
             <Editor
-            value={item.content}
-            setValue={(v) => setItemValue('content', v)}
-            url_for_uploading={route('resources.upload_img_editor', { resource: usePage().props.resource?.id })}
-            route_for_retriving={'resources.retrive_img_editor'} />
+                value={item.content}
+                setValue={(v) => setItemValue('content', v)}
+                url_for_uploading={route('resources.upload_img_editor', { resource: usePage().props.resource?.id })}
+                route_for_retriving={'resources.retrive_img_editor'} />
         </div>
     }
 

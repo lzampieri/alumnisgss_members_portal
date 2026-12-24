@@ -10,7 +10,7 @@ export default function IdSelector({ onChange, prevIdf }) {
 
     const options = [
         { value: 'Decreto', label: 'Decreto', yearAndProgr: true, parser: (progr, year, date, other) => 'Decreto ' + progr + '/' + year },
-        { value: 'Verbale CdA', label: 'Verbale CdA', date: true, parser: (progr, year, date, other) => 'Verbale Consiglio di Amministrazione ' + date.toLocaleDateString('it-IT', { year: 'numeric', month: '2-digit', day: '2-digit' }) },
+        { value: 'Verbale CdA', label: 'Verbale CdA', date: true, parser: (progr, year, date, other) => 'Verbale Consiglio di Amministrazione ' + date.toNiceString() },
         { value: 'Verbale Assemblea dei Soci', label: 'Verbale Assemblea dei Soci', date: true, parser: (progr, year, date, other) => 'Verbale Assemblea dei Soci ' + date.toNiceString() },
         { value: 'Altro', label: 'Altro', other: true, parser: (progr, year, date, other) => other },
     ]

@@ -30,7 +30,7 @@ class AuthController extends Controller
         if (Auth::check())
             return redirect()->route('home');
 
-        return Socialite::driver('google')->setScopes(['openid', 'email'])->redirect();
+        return Socialite::driver('google')->setScopes(['openid', 'email'])->with(["prompt" => "select_account"])->redirect();
     }
 
     // Callback
