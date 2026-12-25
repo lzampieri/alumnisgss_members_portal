@@ -11,6 +11,9 @@ Route::prefix('/members')->group(function () {
     Route::get('/', [AlumnusController::class, 'membersList'])->name('members');
 
     Route::get('/counters', [AlumnusController::class, 'membersCounters'])->name('members.counters');
+
+    Route::get('/enroll', [AlumnusController::class, 'enroll'])->name('members.enroll');
+    Route::post('/enroll', [AlumnusController::class, 'enroll_post']);
 });
 
 // Registry

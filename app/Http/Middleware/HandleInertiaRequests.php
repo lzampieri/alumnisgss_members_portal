@@ -56,6 +56,10 @@ class HandleInertiaRequests extends Middleware
             $data = array_merge( $data, [ 'errorsDialogs' => session('errorsDialogs') ] );
         }
 
+        if( session()->has( 'successDialogs' ) ) {
+            $data = array_merge( $data, [ 'successDialogs' => session('successDialogs') ] );
+        }
+
         if( session()->has( 'inertiaFlash' ) ) {
             $data = array_merge( $data, [ 'flash' => session('inertiaFlash') ] );
         }

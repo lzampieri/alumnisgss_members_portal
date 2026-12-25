@@ -2,6 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { enqueueSnackbar, SnackbarProvider } from 'notistack';
 import { useEffect } from 'react';
 import ErrorDialog from './ErrorDialog';
+import SuccessDialog from './SuccessDialog';
 
 export default function MainLayout(page) {
     useEffect(() => {
@@ -30,5 +31,6 @@ export default function MainLayout(page) {
             {page}
         </div>
         {page.props.errorsDialogs && (Array.isArray( page.props.errorsDialogs ) ? page.props.errorsDialogs.map(inside => <ErrorDialog inside={inside} key={Math.random()} />) : <ErrorDialog inside={page.props.errorsDialogs} key={Math.random()} />)}
+        {page.props.successDialogs && (Array.isArray( page.props.successDialogs ) ? page.props.successDialogs.map(inside => <SuccessDialog inside={inside} key={Math.random()} />) : <SuccessDialog inside={page.props.successDialogs} key={Math.random()} />)}
     </SnackbarProvider>
 }

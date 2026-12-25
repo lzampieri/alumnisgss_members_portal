@@ -87,7 +87,7 @@ export default class FileUpload {
             { (item.multiple || formValue?.length == 0 ) && <div {...getRootProps()} className="border-2 border-dashed rounded-md flex flex-col items-center py-2">
                 <input {...getInputProps()} />
                 <FontAwesomeIcon icon={faFileArrowUp} className="text-xl" />
-                <div className="text-center text-sm">Trascina qui la ricevuta da caricare, o clicca per selezionarla dal pc.</div>
+                <div className="text-center text-sm">Trascina qui il file da caricare, o clicca per selezionarla dal pc.</div>
             </div> }
         </div>
     }
