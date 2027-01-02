@@ -30,7 +30,7 @@ export default class Text {
 
     static mainElementReadOnly = ({ item }) => {
         return <div
-            className="w-full whitespace-pre-wrap"
+            className="w-full whitespace-pre-wrap [&_p:empty]:min-h-[1em]"
             dangerouslySetInnerHTML={{ __html: item.content }} />
     }
 }
